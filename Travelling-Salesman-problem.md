@@ -61,8 +61,6 @@ class GFG
 		System.out.println(ans); 
 	} 
 } 
-
-// This code is contributed by Rajput-Ji 
 ```
 # References
 - [Geeks for Geeks](https://www.geeksforgeeks.org/travelling-salesman-problem-implementation-using-backtracking/)
