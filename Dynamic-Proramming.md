@@ -19,6 +19,7 @@ Suppose there is a problem we want to solve. If the solution of the problem have
 7. Time sharing: It schedules the job to maximize CPU usage
 8. Cutting of rod
 9. Bio Informatics(Floyd Warshall, LCS, Genetic Algoritm)
+
 As we have discussed in the above section the use and application of the dynamic programming. But dynamic programming cannot be used where there is subproblems but each problems are not dependent to each other, ex. Binary search, Merge sort etc. . For this we use devide and conqure. So it is good to know when to use dynamic programming and when to use devide and conqure. After all algorithm design is meant to make the algorithm run fast in a optimised way, not in a theoratical way. If we will go in a theoratical way then we may apply dynamic programming into something which doesn't require it and ended up by increasing the time complexity. To explain my context let us take the example of calculating the `fibonacci series`. 
 A fibonacci series code can be written like below
 ```
@@ -51,7 +52,40 @@ It follows the same recursive version with a little modification. In each ittera
 
 **Code**
 ```
+public class Fibonacci 
+{ 
+final int MAX = 100; 
+final int NIL = -1; 
 
+int lookup[] = new int[MAX]; 
+
+void _initialize() 
+{ 
+	for (int i = 0; i < MAX; i++) 
+		lookup[i] = NIL; 
+} 
+
+int fib(int n) 
+{ 
+	if (lookup[n] == NIL) 
+	{ 
+	if (n <= 1) 
+		lookup[n] = n; 
+	else
+		lookup[n] = fib(n-1) + fib(n-2); 
+	} 
+	return lookup[n]; 
+} 
+
+public static void main(String[] args) 
+{ 
+	Fibonacci f = new Fibonacci(); 
+	int n = 40; 
+	f._initialize(); 
+	System.out.println("Fibonacci number is" + " " + f.fib(n)); 
+} 
+
+} 
 
 ```
 
